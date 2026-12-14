@@ -5,7 +5,7 @@
 #include "lift.h"
 #include "floor.h"
 #define N 262144
-static float L[N], R[N];
+static float L[N], R[N], S[N];           /* (S: a side nobody reads) */
 static lift_t t; static lift_set_t ts;
 static void go(int note, double beats) { lift_init(&t, RATE); lift_defaults(&ts); ts.beats = (float)beats; lift_on(&t, note, 110); lift_render(&t, &ts, 138.0f, L, R, N); }
 int main(void)
@@ -30,7 +30,7 @@ int main(void)
     { int ok = 1, n; lift_init(&t, RATE); lift_defaults(&ts); ts.beats = 1; for (n = 55; n < 72; n++) lift_on(&t, n, 127); lift_render(&t, &ts, 300.0f, L, R, 65536); for (i = 0; i < 65536; i++) if (!isfinite(L[i]) || fabsf(L[i]) > 4.0f) ok = 0; check(ok, "every gesture at once, fast: finite, bounded"); }
     floor_init(&f, RATE); floor_midi(&f, 0x93, 60, 110); floor_render(&f, L, R, at(3.0)); check(rms_db(L + at(2.5), 4096) > -50, "channel 4, note 60: the riser plays in the engine");
     floor_init(&f, RATE); floor_midi(&f, 0xB9, 7, 0); floor_midi(&f, 0x93, 60, 110); floor_render(&f, L, R, at(3.0)); floor_render(&f, L, R, at(0.03));   /* (the kick turned down) */
-    { static float K[4096], K2[4096]; floor_init(&f, RATE); floor_midi(&f, 0xB9, 7, 0); floor_midi(&f, 0x93, 60, 110); floor_render(&f, K, K2, at(3.0) > 4096 ? 0 : 0); floor_render(&f, R, R + 131072, at(3.0)); floor_midi(&f, 0x99, 36, 127); floor_render(&f, K, K2, at(0.03));
+    { static float K[4096], K2[4096]; floor_init(&f, RATE); floor_midi(&f, 0xB9, 7, 0); floor_midi(&f, 0x93, 60, 110); floor_render(&f, K, K2, at(3.0) > 4096 ? 0 : 0); floor_render(&f, R, S, at(3.0)); floor_midi(&f, 0x99, 36, 127); floor_render(&f, K, K2, at(0.03));
       printf("     (the riser as a kick hits: %.1f dB down)\n", rms_db(L + at(0.01), 512) - rms_db(K + at(0.01), 512));
       check(rms_db(L + at(0.01), 512) - rms_db(K + at(0.01), 512) > 2.5, "the kick pumps the lift a little (more than 2.5 dB)"); }
     printf(fails ? "lift_test: %d FAILED\n" : "lift_test: all ok\n", fails);
