@@ -1,0 +1,16 @@
+# MIDI plays the parts: channel 10 the kick, channel 1 the bass
+master 4096
+wait 600
+expect kicks 0
+midi 99 24 6E
+wait 30
+expect kicks 1
+midi 90 2D 64
+wait 30
+expect bassnote 45
+midi 80 2D 00
+wait 30
+expect bassnote -1
+midi B9 14 26
+wait 30
+expect kicktune 38

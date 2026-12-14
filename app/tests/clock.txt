@@ -1,0 +1,64 @@
+# a MIDI clock sets the tempo (the echo's time, the lifts' lengths, the screen): 24 ticks a beat, here 23 ms apart
+wait 300
+expect bpm 138
+midi F8 00 00
+wait 21
+midi F8 00 00
+wait 21
+midi F8 00 00
+wait 21
+midi F8 00 00
+wait 21
+midi F8 00 00
+wait 21
+midi F8 00 00
+wait 21
+midi F8 00 00
+wait 21
+midi F8 00 00
+wait 21
+midi F8 00 00
+wait 21
+midi F8 00 00
+wait 21
+midi F8 00 00
+wait 21
+midi F8 00 00
+wait 21
+midi F8 00 00
+wait 21
+midi F8 00 00
+wait 21
+midi F8 00 00
+wait 21
+midi F8 00 00
+wait 21
+midi F8 00 00
+wait 21
+midi F8 00 00
+wait 21
+midi F8 00 00
+wait 21
+midi F8 00 00
+wait 21
+midi F8 00 00
+wait 21
+midi F8 00 00
+wait 21
+midi F8 00 00
+wait 21
+midi F8 00 00
+wait 21
+midi F8 00 00
+wait 21
+midi F8 00 00
+wait 21
+midi F8 00 00
+wait 21
+midi F8 00 00
+wait 21
+midi F8 00 00
+wait 21
+midi F8 00 00
+wait 21
+expect bpm 109

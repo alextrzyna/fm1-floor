@@ -1,0 +1,22 @@
+# the boot screen: the name over the empty floor at night; the sun rises and the floor's lines run out for 1.4 s, or
+# until anything is touched
+wait 300
+expect splashfloor 1
+expect intro 1
+splashshot splash.png
+expect introname 1
+wait 800
+shot intro-mid.png
+wait 1500
+expect intro 0
+reboot
+wait 300
+expect intro 1
+midi 99 24 64
+wait 100
+expect intro 0
+reboot
+wait 300
+turn K1 1
+wait 100
+expect intro 0

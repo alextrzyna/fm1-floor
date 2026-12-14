@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "id": "floor",
+  "name": "FLOOR",
+  "author": "Alex Trzyna",
+  "license": "MPL-2.0",
+  "tagline": "the rest of the track: kick, bass, drums, pad, pluck and risers",
+  "description": "FLOOR is a sound module for dance music: a kick, a rolling bass, seven drums, a six-note pad and pluck, and risers, with a reverb, a tempo echo and the pump under the kick. It has no sequencer: something else plays it over MIDI, a part a channel, and every control answers a controller.",
+  "tags": ["synth", "drum-machine"],
+  "install": "https://alextrzyna.github.io/fm1-floor/install/",
+  "site": "https://alextrzyna.github.io/fm1-floor/",
+  "source": "https://github.com/alextrzyna/fm1-floor",
+  "screenshot": "docs/img/screen.png",
+  "hardware": {
+    "models": ["FM-1"],
+    "flash": ["856014", "B36014"],
+    "features": ["usb-audio-in", "usb-audio-out", "second-core", "velocity", "pressure", "screen-reader"]
+  },
+  "credits": "Built on fm1-base by Charles Vestal and felucca-bsp by Hügelton Instruments."
+}

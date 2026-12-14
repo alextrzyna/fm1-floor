@@ -1,0 +1,14 @@
+{
+  "what": "The rest of a dance track, played over MIDI: kick, rolling bass, seven drums, a six-note pad and pluck, risers, a reverb, a tempo echo and the pump under the kick. A part a channel, every control a MIDI controller.",
+  "author": "Alex Trzyna",
+  "kinds": [
+    "synth",
+    "drums"
+  ],
+  "video": "https://www.youtube.com/watch?v=cxl9iOLZhI8",
+  "play": "https://alextrzyna.github.io/fm1-floor/emu/",
+  "cheat": "https://alextrzyna.github.io/fm1-floor/manual/",
+  "image": "docs/img/screen.png",
+  "color": "#F0B23C",
+  "sounds": "none"
+}

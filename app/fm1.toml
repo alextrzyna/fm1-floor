@@ -1,0 +1,22 @@
+# FLOOR's build settings (tools/build.py)
+name = "FLOOR"              # APP_NAME is in app.h; this names the build's files
+id_prefix = "FM-1_2571"          # package identity (FLOOR's own): dev builds end 00, releases XXYYZZ
+usb_manufacturer = "FLOOR"
+usb_product = "FLOOR FM-1"
+o2 = ["dsp/kick.c", "dsp/bass.c", "dsp/tops.c", "dsp/lift.c", "dsp/poly.c", "dsp/fx.c", "dsp/floor.c"]                        # separate units compiled at -O2 (an app's DSP)
+cpu2 = true                    # the second core: the lift, the pad and the pluck
+cpu2_fallback = true           # and one core when it fails, not a restart
+words = "words.tsv"
+ble = false                    # no Bluetooth: its pairings would sit where the saved block is (app.h), and BLOOM has none either
+# the site (tools/make_site.py, tools/publish_site.sh)
+tagline = "the rest of the track: kick, bass, drums, pad, pluck and risers"
+repo = "https://github.com/alextrzyna/fm1-floor"
+licence = "MPL-2.0"
+credits = "Built on fm1-base by Charles Vestal and felucca-bsp by Hügelton Instruments."
+# firmware.json, for firmware hubs (docs/FIRMWARE-JSON.md): the build writes it from these and the keys above
+author = "Alex Trzyna"
+description = "FLOOR is a sound module for dance music: a kick, a rolling bass, seven drums, a six-note pad and pluck, and risers, with a reverb, a tempo echo and the pump under the kick. It has no sequencer: something else plays it over MIDI, a part a channel, and every control answers a controller."
+tags = ["synth", "drum-machine"]
+install = "https://alextrzyna.github.io/fm1-floor/install/"
+site = "https://alextrzyna.github.io/fm1-floor/"
+screenshot = "docs/img/screen.png"   # for the hubs' cards: a square PNG, at least 240 x 240, in your repository

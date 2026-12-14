@@ -1,0 +1,73 @@
+# the panel: a button a part (HOME KICK, ENV BASS, LFO TOPS, FX PAD, ARP PLUCK, EDIT LIFT), six knobs its controls,
+# the keys play it, SAVE keeps the kit (every part's settings) and the part chosen
+master 4096
+wait 2600
+listen
+expect part 0
+expect kv0 33
+# the kick: any key is the kick; K1 is its tune (a semitone a step)
+key 3 down 100
+wait 40
+key 3 up
+expect kicks 1
+turn K1 3
+wait 40
+expect kv0 36
+expect kicktune 36
+said KICK TUNE 36
+# the bass: the keys are notes two octaves down; K1 its cutoff (two a step)
+tap ENV
+wait 40
+expect part 1
+said PART BASS
+key 4 down 100
+wait 40
+expect bassnote 33
+key 4 up
+wait 40
+expect kv0 46
+turn K1 -4
+wait 40
+expect kv0 38
+# the tops: a key is a drum, and picks it for the knobs; K4 (the fourth) its level
+tap LFO
+wait 40
+expect part 2
+key 1 down 100
+wait 40
+key 1 up
+expect topsel 1
+expect kv3 64
+turn K4 5
+wait 40
+expect kv3 74
+# the PRESET knob steps through the parts too
+turn PRESET 1
+wait 40
+expect part 3
+said PART PAD
+turn ALGO -2
+wait 40
+expect kv5 60
+expect dirty 1
+tap SAVE
+wait 60
+said SAVED KIT
+expect dirty 0
+reboot
+wait 2600
+expect part 3
+expect kv5 60
+tap ENV
+wait 40
+expect kv0 38
+tap HOME
+wait 40
+expect kv0 36
+tap LFO
+wait 40
+turn K1 1
+wait 40
+expect topsel 1
+expect kv3 74
+shot panel-tops.png

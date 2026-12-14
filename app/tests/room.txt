@@ -1,0 +1,46 @@
+# the screen: a dance floor to the horizon. The kick is the sun, the bass a skyline, the tops sparks, the pad a dome,
+# the pluck two beams, the lift a line climbing the picture. Nothing sounding: nothing lit.
+master 4096
+wait 2600
+expect intro 0
+expect sunbig 0
+expect skyon 0
+expect sparkon 0
+expect domeon 0
+expect beamon 0
+expect lifton 0
+shot room-ready.png
+midi 99 24 7F
+wait 80
+expect sunbig 1
+expect kickwave 1
+wait 900
+expect sunbig 0
+midi 90 21 64
+wait 100
+expect skyon 1
+midi 80 21 00
+midi 99 2E 7F
+wait 80
+expect sparkon 1
+midi 91 39 64
+midi 91 3C 64
+midi 91 40 64
+wait 700
+expect domeon 1
+midi 92 45 7F
+wait 80
+expect beamon 1
+midi 93 3C 64
+midi 99 24 7F
+wait 100
+shot room-playing.png
+wait 2500
+expect lifton 1
+midi 83 3C 00
+midi 81 39 00
+midi 81 3C 00
+midi 81 40 00
+wait 4000
+expect domeon 0
+expect lifton 0
