@@ -167,7 +167,10 @@ Controllers 120 and 123 stop a channel's notes.
 
 FLOOR, ANTHEM and BLOOM can take turns on one FM-1 and each keeps what you saved in it. FLOOR and ANTHEM share one small saved block in a part of the FM-1's memory that BLOOM never uses, and each changes only its own half of it.
 
-Installing another firmware and coming back does not lose your kit.
+Installing one of those and coming back does not lose your kit.
+
+M-VAVE's own firmware is different. Putting it back on the FM-1 and then returning clears what was saved: your kit
+here, and what BLOOM saved too. If you go back to M-VAVE's firmware, expect to start again afterwards.
 
 ## 9. Troubleshooting
 
